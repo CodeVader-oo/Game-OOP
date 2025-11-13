@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>CTRL Games - Free To Play Games</title>
+    <link rel="stylesheet" href="./bootstrap-5.3.8-dist/bootsrtap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="./fontawesome-free-7.0.1-web/css/all.min.css">   
+    <link rel="stylesheet" href="./style/style.css">
+    <link rel="stylesheet" href="./style/auth-style.css">
+</head>
+<body class="bg-dark">
+    
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-background">
+            <div class="gaming-button ps-load-triangle">△</div>
+            <div class="gaming-button ps-load-circle">●</div>
+            <div class="gaming-button ps-load-x">✕</div>
+            <div class="gaming-button ps-load-square">■</div>
+            <div class="gaming-button xbox-load-x">✕</div>
+            <div class="gaming-button xbox-load-y">Y</div>
+            <div class="gaming-button xbox-load-a">A</div>
+            <div class="gaming-button xbox-load-b">B</div>
+        </div>
+        
+        <div class="loading-container">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Loading your gaming experience...</p>
+        </div>
+
+        <div class="loading-logo-container" style="display: none;">
+            
+            <div class="loading-logo-wrapper">
+                <h1 class="loading-logo">
+                    <span class="loading-ctrl">CTRL</span>
+                    <span class="loading-games">GAMES</span>
+                </h1>
+            </div>
+            <p class="loading-slogan">Play. Connect. Dominate.</p>
+        </div>
+    </div>
+
+    
+    <div id="mainContent" class="main-content" style="display: none;">
+        
+        <div class="ps-bg-triangle ps-triangle-1">△</div>
+        <div class="ps-bg-triangle ps-triangle-2">△</div>
+        <div class="ps-bg-triangle ps-triangle-3">△</div>
+        
+        <div class="ps-bg-circle ps-circle-1">●</div>
+        <div class="ps-bg-circle ps-circle-2">●</div>
+        <div class="ps-bg-circle ps-circle-3">●</div>
+        
+        <div class="ps-bg-x ps-x-1">✕</div>
+        <div class="ps-bg-x ps-x-2">✕</div>
+        
+        <div class="ps-bg-square ps-square-1">■</div>
+        <div class="ps-bg-square ps-square-2">■</div>
+        <div class="ps-bg-square ps-square-3">■</div>
+
+        
+        <nav class="navbar navbar-dark custom-navbar">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold" href="#">
+                    
+                    <span class="brand-ctrl">CTRL</span><span class="brand-games">GAMES</span>
+                </a>
+                
+                <div class="d-flex gap-3 navbar-buttons" id="navbarButtonsContainer">
+                    <button class="btn btn-navbar btn-login" id="loginBtn">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                    <button class="btn btn-navbar btn-signup" id="signupBtn">
+                        <i class="fas fa-user-plus"></i> Sign Up
+                    </button>
+                </div>
+               
+                <div class="d-flex gap-3 align-items-center" id="userProfileContainer" style="display: none;">
+                    <div class="user-avatar" id="userAvatar"></div>
+                    <span class="user-username" id="userUsername"></span>
+                    <button class="btn btn-navbar btn-download" id="downloadBtn" title="Download">
+                        <i class="fas fa-download"></i> Download
+                    </button>
+                    <button class="btn btn-navbar btn-logout" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        
+        <div id="loginModal" class="auth-modal">
+            <div class="auth-modal-content">
+                <button class="auth-close-btn" id="closeLoginBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div id="loginFormContainer"></div>
+            </div>
+        </div>
+
+        
+        <div id="signupModal" class="auth-modal">
+            <div class="auth-modal-content">
+                <button class="auth-close-btn" id="closeSignupBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div id="signupFormContainer"></div>
+            </div>
+        </div>
+
+       
+        <div class="container-fluid custom-search-section py-4">
+            <div class="container">
+                <input 
+                    type="text" 
+                    class="form-control form-control-lg custom-search" 
+                    id="searchInput"
+                    placeholder="Search games..."
+                >
+            </div>
+        </div>
+
+        
+        <div class="container-fluid py-5">
+            <div class="container">
+                <div class="row g-4">
+                    
+                    <div class="col-lg-8">
+                        <div class="featured-card">
+                            
+                            <button class="carousel-nav-btn carousel-prev" id="carouselPrev">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button class="carousel-nav-btn carousel-next" id="carouselNext">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                            
+                            <img id="featuredImage" src="./placeholder.jpg" alt="Featured game" class="featured-image">
+                            
+                            
+                            <div class="featured-overlay"></div>
+                            
+                           
+                            <div class="carousel-indicators">
+                                <div id="carouselIndicators"></div>
+                            </div>
+                            
+                            <div class="featured-info">
+                                <h2 id="featuredTitle" class="text-white">Loading...</h2>
+                                <p id="featuredDescription" class="text-secondary"></p>
+                                <div class="d-flex gap-2 mt-3">
+                                    <button class="btn btn-success btn-lg">
+                                        <i class="fas fa-play"></i> Play Now
+                                    </button>
+                                    <button class="btn btn-outline-success btn-lg" id="detailsBtn">
+                                        <i class="fas fa-info-circle"></i> Details
+                                    </button>
+                                </div>
+                                <div class="featured-tags mt-3">
+                                    <span id="featuredGenre" class="badge bg-success">Genre</span>
+                                    <span id="featuredPlatform" class="badge bg-secondary ms-2">Platform</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="col-lg-4">
+                        <div class="featured-sidebar">
+                            <h5 class="text-white mb-3">Featured Games</h5>
+                            <div id="featuredGamesList" class="d-flex flex-column gap-3">
+                            
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="container-fluid py-4 custom-categories-section">
+            <div class="container">
+                <div class="categories-filter" id="categoriesList">
+                   
+                </div>
+            </div>
+        </div>
+
+      
+        <div class="container-fluid py-5">
+            <div class="container">
+                <h3 class="text-white mb-4" id="gamesTitle">All Games</h3>
+                <div id="gamesList" class="games-grid">
+                    
+                </div>
+            </div>
+        </div>
+
+        
+        <div id="detailsModal" class="details-modal">
+            <div class="details-modal-content">
+                <button class="details-close-btn" id="closeDetailsBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+                
+                <div id="detailsLoading" class="details-loading">
+                    <div class="spinner-border text-success" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="text-white mt-3">Loading game details...</p>
+                </div>
+
+                <div id="detailsContent" class="details-content" style="display: none;">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <img id="detailsImage" src="/placeholder.svg" alt="Game" class="details-game-image">
+                            <div class="details-info">
+                                <h2 id="detailsTitle" class="text-white"></h2>
+                                <p id="detailsDescription" class="text-secondary"></p>
+                                
+                                <div class="details-meta mt-4">
+                                    <div class="meta-item">
+                                        <span class="meta-label">Genre:</span>
+                                        <span id="detailsGenre" class="meta-value"></span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <span class="meta-label">Platform:</span>
+                                        <span id="detailsPlatform" class="meta-value"></span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <span class="meta-label">Release Date:</span>
+                                        <span id="detailsReleaseDate" class="meta-value"></span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <span class="meta-label">Status:</span>
+                                        <span id="detailsStatus" class="badge bg-success"></span>
+                                    </div>
+                                </div>
+
+                                <div class="details-buttons mt-4">
+                                    <button class="btn btn-success btn-lg" id="playGameBtn">
+                                        <i class="fas fa-play"></i> Play Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="details-sidebar">
+                                <h5 class="text-white mb-3">Game Information</h5>
+                                <div id="detailsScreenshots" class="screenshots-container">
+                                   
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <footer class="gaming-footer">
+            <div class="footer-content">
+                <div class="container">
+                    <div class="footer-main">
+                        
+                        <div class="footer-section footer-brand">
+                            <div class="footer-logo">
+                                <span class="footer-logo-text"><span class="footer-logo-ctrl">CTRL</span><span class="footer-logo-games">GAMES</span></span>
+                            </div>
+                            <p class="footer-description">Your gateway to epic gaming adventures. Free-to-play games, endless fun.</p>
+                            <div class="footer-stats">
+                                <div class="stat-item">
+                                    <span class="stat-number">500+</span>
+                                    <span class="stat-label">Games</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">2M+</span>
+                                    <span class="stat-label">Players</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">24/7</span>
+                                    <span class="stat-label">Support</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        
+                        <div class="footer-section">
+                            <h5 class="footer-section-title">Quick Links</h5>
+                            <ul class="footer-links">
+                                <li><a href="#" class="footer-link">Home</a></li>
+                                <li><a href="#" class="footer-link">Browse Games</a></li>
+                                <li><a href="#" class="footer-link">Categories</a></li>
+                                <li><a href="#" class="footer-link">Trending</a></li>
+                                <li><a href="#" class="footer-link">New Releases</a></li>
+                            </ul>
+                        </div>
+
+                        
+                        <div class="footer-section">
+                            <h5 class="footer-section-title">Company</h5>
+                            <ul class="footer-links">
+                                <li><a href="#" class="footer-link">About Us</a></li>
+                                <li><a href="#" class="footer-link">Careers</a></li>
+                                <li><a href="#" class="footer-link">Contact</a></li>
+                                <li><a href="#" class="footer-link">Blog</a></li>
+                                <li><a href="#" class="footer-link">Press Kit</a></li>
+                            </ul>
+                        </div>
+
+                        
+                        <div class="footer-section">
+                            <h5 class="footer-section-title">Support</h5>
+                            <ul class="footer-links">
+                                <li><a href="#" class="footer-link">Help Center</a></li>
+                                <li><a href="#" class="footer-link">Privacy Policy</a></li>
+                                <li><a href="#" class="footer-link">Terms of Service</a></li>
+                                <li><a href="#" class="footer-link">Report Issue</a></li>
+                                <li><a href="#" class="footer-link">Feedback</a></li>
+                            </ul>
+                        </div>
+
+                       
+                        <div class="footer-section footer-newsletter">
+                            <h5 class="footer-section-title">Stay Updated</h5>
+                            <p class="newsletter-desc">Get notified about new games and updates</p>
+                            <div class="newsletter-form">
+                                <input type="email" placeholder="Enter your email" class="newsletter-input" id="newsletterInput">
+                                <button class="newsletter-btn" id="newsletterBtn">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                            <div id="newsletterMessage" class="newsletter-message" style="display: none;"></div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="footer-bottom">
+                        <div class="social-links">
+                            <a href="#" class="social-link" title="Discord">
+                                <i class="fab fa-discord"></i>
+                            </a>
+                            <a href="#" class="social-link" title="Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="social-link" title="YouTube">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                            <a href="#" class="social-link" title="Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="social-link" title="Twitch">
+                                <i class="fab fa-twitch"></i>
+                            </a>
+                        </div>
+                        <div class="footer-copyright">
+                            <p>&copy; 2025 CTRL Games. All rights reserved. | Made with <span class="heart-icon">💚</span> for gamers</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ps-button ps-triangle" aria-hidden="true">△</div>
+            <div class="ps-button ps-circle" aria-hidden="true">●</div>
+            <div class="ps-button ps-x" aria-hidden="true">✕</div>
+            <div class="ps-button ps-square" aria-hidden="true">■</div>
+            <div class="ps-button ps-triangle-2" aria-hidden="true">△</div>
+            <div class="ps-button ps-circle-2" aria-hidden="true">●</div>
+        </footer>
+    </div>
+
+    <script src="./Java/loading.js"></script>
+    <script src="./Java/api.js"></script>
+    <script src="./Java/gamesection.js"></script>
+    <script src="./Java/display.js"></script>
+    <script src="./Java/auth.js"></script>
+    <script src="./Java/login.js"></script>
+    <script src="./Java/signup.js"></script>
+    <script src="./Java/app.js"></script>
+
+</body>
+</html>
